@@ -1,0 +1,35 @@
+# Content allowlist for the four upstream gspca sources this project builds.
+#
+# install-ps3eye.sh downloads these from kernel.org at build time and refuses to
+# compile anything whose hash is not listed here. They are NOT redistributed in
+# this repository — they are GPL-2.0-or-later kernel sources (see NOTICE.md).
+#
+# Matching is by CONTENT, not by tag: these files change very rarely, so a
+# handful of hashes covers a wide kernel range. autogain_functions.c has not
+# changed at all between v5.10 and v6.16.
+#
+# Format: <sha256>  <filename>  <kernel range the hash was observed in>
+# Verified 2026-08-08 by fetching each tag from git.kernel.org.
+#
+# If your kernel produces an unlisted hash, the script stops and prints it.
+# That is not necessarily a problem — it usually means a newer kernel. Open an
+# issue with the output of `install-ps3eye.sh --verify` and we will extend this.
+
+# --- gspca.c (5 variants) ---
+f5d9cc0f18993638133b5210921d7960cc52a596fd5af3cf56b65103624aa094  gspca.c  v5.10
+bf545254040eba87c1f787b08afb150169805fbcedcd580c975f80c0f1938166  gspca.c  v5.15
+f6bddf8ec9807ceb00d58f8cf7e332baae2f440172f9aad5e7070905ab80e084  gspca.c  v6.1..v6.6
+45e9f532634542b800ed0774cb7a3b0673813fec12f6870064a1261d31518dfa  gspca.c  v6.8..v6.12
+6584fe70e54f21c23177464a9121ae5e580fc0df6178b3d4bce0be42ff3e6b78  gspca.c  v6.14..v6.16
+
+# --- gspca.h (2 variants) ---
+b714d667be4e3ebe2973fd98f3236306469ac9609213d348a2d3b4f80d12750f  gspca.h  v5.10
+318c1dca7fe3f3d6e695ec65a0253e969b1ec6d538d35b35d66c319c95711d71  gspca.h  v5.15..v6.16
+
+# --- autogain_functions.c (1 variant — unchanged across the whole range) ---
+9d88c9a43f5f2f587267def4635252c9e0fc915f4f2aca6ef2f11539d8b79cac  autogain_functions.c  v5.10..v6.16
+
+# --- ov534.c (3 variants) ---
+350c54348864e18353070fa8f11ab8f287fc4a89418c6304b0245b9088bef7c0  ov534.c  v5.10
+54e981e66a754134e2695b0297c5dfed68aacf696548bf54940aef7d02002c73  ov534.c  v5.15..v6.12
+ae7e8520b9c88c40550df7ab710e4bde8cf66f34c986f6d8dfdcff4fe39c649a  ov534.c  v6.14..v6.16
